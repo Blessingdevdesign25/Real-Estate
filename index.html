@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateHub | Property Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Phosphor Icons: Neutral, Clean, Professional -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <div id="app-root">
+        <!-- FIXED SIDEBAR -->
+        <nav id="sidebar">
+            <div id="sidebar-header">
+                <div class="brand-logo">
+                    <i class="ph-fill ph-house-line"></i>
+                    EstateHub
+                </div>
+            </div>
+
+            <div id="sidebar-nav">
+                <div class="nav-section-title">Overview</div>
+                <a href="#" class="nav-link active">
+                    <i class="ph ph-squares-four nav-icon"></i>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="ph ph-chart-line-up nav-icon"></i>
+                    Analytics
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="ph ph-bell nav-icon"></i>
+                    Notifications
+                    <span
+                        style="margin-left: auto; background: var(--status-urgent-bg); color: var(--status-urgent-text); font-size: 10px; padding: 2px 6px; border-radius: 99px;">3</span>
+                </a>
+
+                <div class="nav-section-title">Rentals</div>
+                <a href="#" class="nav-link">
+                    <i class="ph ph-buildings nav-icon"></i>
+                    Properties
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="ph ph-users nav-icon"></i>
+                    Tenants
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="ph ph-money nav-icon"></i>
+                    Rent Roll
+                </a>
+
+                <div class="nav-section-title">Operations</div>
+                <a href="#" class="nav-link">
+                    <i class="ph ph-wrench nav-icon"></i>
+                    Maintenance
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="ph ph-users-three nav-icon"></i>
+                    Vendors
+                </a>
+
+                <div class="nav-section-title">CRM</div>
+                <a href="#" class="nav-link">
+                    <i class="ph ph-funnel nav-icon"></i>
+                    Deals Pipeline
+                </a>
+            </div>
+
+            <div id="sidebar-footer">
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <div
+                        style="width: 32px; height: 32px; background: #334155; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600;">
+                        JD</div>
+                    <div style="flex: 1;">
+                        <div style="font-size: 13px; font-weight: 500; color: white;">John Doe</div>
+                        <div style="font-size: 11px; color: var(--text-muted-on-dark);">Admin Mode</div>
+                    </div>
+                    <i class="ph ph-gear" style="color: var(--text-muted-on-dark); cursor: pointer;"></i>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN LAYOUT -->
+        <main id="main-content">
+            <!-- TOP HEADER -->
+            <header id="top-header">
+                <div class="header-breadcrumbs">
+                    <i class="ph ph-house" style="font-size: 16px;"></i>
+                    <span>/</span>
+                    <span style="color: var(--text-primary); font-weight: 500;">Dashboard</span>
+                </div>
+
+                <div class="header-actions">
+                    <div style="position: relative;">
+                        <input type="text" placeholder="Search properties..."
+                            style="padding: 8px 12px 8px 32px; border-radius: 6px; border: 1px solid var(--bg-border); font-size: 14px; background: var(--bg-body); width: 240px;">
+                        <i class="ph ph-magnifying-glass"
+                            style="position: absolute; left: 10px; top: 10px; color: var(--text-secondary); font-size: 14px;"></i>
+                    </div>
+                    <button class="btn btn-outline" style="border: 1px solid var(--bg-border);">
+                        <i class="ph ph-export"></i> Export
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="ph ph-plus"></i> Add Property
+                    </button>
+                </div>
+            </header>
+
+            <!-- SCROLLABLE CANVAS -->
+            <div id="scrollable-canvas">
+                <div class="page-container">
+
+                    <!-- KPI GRID -->
+                    <section class="kpi-grid">
+                        <div class="card">
+                            <div class="card-label">Total Properties</div>
+                            <div class="card-value">24</div>
+                            <div class="card-trend trend-up">
+                                <i class="ph-bold ph-arrow-up-right"></i>
+                                <span>2 new this month</span>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-label">Occupancy Rate</div>
+                            <div class="card-value">92%</div>
+                            <div class="card-trend trend-neutral">
+                                <i class="ph-bold ph-minus"></i>
+                                <span>Stable from last month</span>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-label">Rent Collected</div>
+                            <div class="card-value">$42,850</div>
+                            <div class="card-trend trend-up">
+                                <span style="color: var(--text-secondary);">Target: $45,000</span>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-label">Maintenance</div>
+                            <div class="card-value">5</div>
+                            <div class="card-trend trend-down">
+                                <i class="ph-bold ph-warning"></i>
+                                <span>2 Urgent Tickets</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ANALYTICS ROW -->
+                    <section
+                        style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); margin-bottom: var(--space-8);">
+
+                        <!-- Sales Analytics (Span 2) -->
+                        <div class="card" style="grid-column: span 2;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-4);">
+                                <div>
+                                    <div class="card-label">Sales Analytics</div>
+                                    <div style="margin-top: 4px;">
+                                        <span style="font-size: 13px; color: var(--text-secondary);">Total Units Sold:
+                                        </span>
+                                        <span
+                                            style="font-size: 16px; font-weight: 700; color: var(--text-primary);">345</span>
+                                        <span style="font-size: 13px; color: var(--text-secondary);">/500</span>
+                                    </div>
+                                </div>
+                                <div class="toggle-group">
+                                    <button class="toggle-btn">Weekly</button>
+                                    <button class="toggle-btn active">Monthly</button>
+                                </div>
+                            </div>
+
+                            <!-- Custom CSS Bar Chart -->
+                            <div class="chart-grid">
+                                <div class="chart-y-axis">
+                                    <span>Sep</span>
+                                    <span>Oct</span>
+                                    <span>Nov</span>
+                                    <span>Dec</span>
+                                </div>
+                                <div class="chart-bars-container">
+                                    <!-- Sep -->
+                                    <div class="bar-group">
+                                        <div class="bar bar-primary" style="width: 65%;"></div>
+                                        <div class="bar bar-secondary" style="width: 45%;"></div>
+                                    </div>
+                                    <!-- Oct -->
+                                    <div class="bar-group">
+                                        <div class="bar bar-primary" style="width: 80%;"></div>
+                                        <div class="bar bar-secondary" style="width: 60%;"></div>
+                                    </div>
+                                    <!-- Nov -->
+                                    <div class="bar-group">
+                                        <div class="bar bar-primary" style="width: 55%;"></div>
+                                        <div class="bar bar-secondary" style="width: 30%;"></div>
+                                    </div>
+                                    <!-- Dec -->
+                                    <div class="bar-group">
+                                        <div class="bar bar-primary" style="width: 90%;"></div>
+                                        <div class="bar bar-secondary" style="width: 75%;"></div>
+                                    </div>
+
+                                    <!-- X-Axis Labels (Absolute) -->
+                                    <div
+                                        style="position: absolute; bottom: -20px; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 10px; color: var(--text-tertiary); padding-left: 8px;">
+                                        <span>0</span><span>50</span><span>100</span><span>150</span><span>200+</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cashflow -->
+                        <div class="card">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--space-2);">
+                                <div class="card-label">Cashflow</div>
+                                <div class="toggle-group">
+                                    <button class="toggle-btn active">Rev</button>
+                                    <button class="toggle-btn">Exp</button>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: var(--space-2);">
+                                <div style="font-size: 11px; color: var(--text-secondary);">Total Revenue</div>
+                                <div style="font-size: 24px; font-weight: 700; color: var(--text-primary);">$345k</div>
+                            </div>
+
+                            <!-- SVG Area Chart -->
+                            <div class="area-chart-container">
+                                <svg width="100%" height="100%" viewBox="0 0 200 100" preserveAspectRatio="none">
+                                    <defs>
+                                        <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%"
+                                                style="stop-color:var(--status-success-bg);stop-opacity:1" />
+                                            <stop offset="100%" style="stop-color:var(--bg-surface);stop-opacity:0" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M0,80 Q50,90 80,60 T140,50 T200,30 V100 H0 Z" fill="url(#grad1)" />
+                                    <path d="M0,80 Q50,90 80,60 T140,50 T200,30" fill="none"
+                                        stroke="var(--status-success-text)" stroke-width="2" />
+                                    <!-- Points -->
+                                    <circle cx="0" cy="80" r="3" fill="var(--status-success-text)" />
+                                    <circle cx="80" cy="60" r="3" fill="var(--status-success-text)" />
+                                    <circle cx="140" cy="50" r="3" fill="var(--status-success-text)" />
+                                    <circle cx="200" cy="30" r="3" fill="var(--status-success-text)" />
+                                </svg>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 10px; color: var(--text-secondary);">
+                                <span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <!-- TWO COLUMN LAYOUT -->
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+
+                        <!-- LEFT: Payments Table -->
+                        <div class="table-card">
+                            <div class="table-header">
+                                <div class="table-title">Recent Payments</div>
+                                <button class="btn btn-outline" style="font-size: 12px; padding: 4px 10px;">View
+                                    All</button>
+                            </div>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Property</th>
+                                        <th>Tenant</th>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Sunset Apts #302</td>
+                                        <td>Sarah Jenkins</td>
+                                        <td>Oct 24, 2024</td>
+                                        <td>$1,200</td>
+                                        <td><span class="status status-paid">Paid</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Highland Lofts #12B</td>
+                                        <td>Michael Ross</td>
+                                        <td>Oct 23, 2024</td>
+                                        <td>$2,450</td>
+                                        <td><span class="status status-paid">Paid</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Oakwood Res #5</td>
+                                        <td>Elena Fisher</td>
+                                        <td>Oct 22, 2024</td>
+                                        <td>$1,800</td>
+                                        <td><span class="status status-due">Due</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sunset Apts #104</td>
+                                        <td>David Chen</td>
+                                        <td>Oct 20, 2024</td>
+                                        <td>$1,200</td>
+                                        <td><span class="status status-overdue">Overdue</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Downtown Apts #4B</td>
+                                        <td>James Wilson</td>
+                                        <td>Oct 19, 2024</td>
+                                        <td>$3,100</td>
+                                        <td><span class="status status-paid">Paid</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- RIGHT: Activity/Action Feed -->
+                        <div style="display: flex; flex-direction: column; gap: 24px;">
+
+                            <!-- Urgent Action -->
+                            <div class="card" style="border-left: 4px solid var(--status-urgent-text);">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span
+                                        style="font-size: 12px; font-weight: 600; color: var(--status-urgent-text); text-transform: uppercase;">Urgent
+                                        Attention</span>
+                                    <span style="font-size: 11px; color: var(--text-secondary);">2h ago</span>
+                                </div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">Water Leak Reported</div>
+                                <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">
+                                    Highland Lofts #12B - Kitchen ceiling showing signs of water damage.</div>
+                                <div style="display: flex; gap: 8px;">
+                                    <button class="btn btn-outline" style="width: 100%;">View Ticket</button>
+                                    <button class="btn btn-primary" style="width: 100%;">Assign</button>
+                                </div>
+                            </div>
+
+                            <!-- Lease Expiring -->
+                            <div class="card">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span
+                                        style="font-size: 12px; font-weight: 600; color: var(--status-pending-text); text-transform: uppercase;">Lease
+                                        Renewal</span>
+                                    <span style="font-size: 11px; color: var(--text-secondary);">5 days left</span>
+                                </div>
+                                <div style="font-weight: 600; margin-bottom: 4px;">Unit 405 - Lease Expiring</div>
+                                <div style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">Tenant:
+                                    Mark Simmons. Current rent: $1,450.</div>
+                                <button class="btn btn-outline" style="width: 100%;">Prepare Renewal</button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
